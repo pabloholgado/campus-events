@@ -1,16 +1,15 @@
 
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { CampusEvent } from '../campus-event';
 
 @Component({
-  imports: [DatePipe],
   selector: 'app-event-card',
-  styleUrl: './event-card.css',
+  imports: [DatePipe, RouterLink],
   templateUrl: './event-card.html',
+  styleUrl: './event-card.css',
 })
 export class EventCard {
   event = input.required<CampusEvent>();
-  favourite = input(false);
-  interested = output<CampusEvent>();
 }
